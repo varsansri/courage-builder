@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courage Builder — Daily Fear Exposure Challenges to Build Real Confidence</title>
+<meta name="description" content="Build real confidence through daily exposure challenges. Face your fears step by step — social anxiety, public speaking, talking to strangers. Track your streak and level up.">
+<meta name="keywords" content="courage builder, daily confidence challenge, how to overcome fear step by step, social anxiety exposure exercises, fear challenge generator, how to become more confident, exposure therapy at home, daily courage challenge, stop being shy, confidence building tasks">
+<link rel="canonical" href="https://varsansri.github.io/courage-builder/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Courage Builder","description":"Daily fear exposure challenges to build real confidence step by step.","url":"https://varsansri.github.io/courage-builder/","applicationCategory":"LifestyleApplication","operatingSystem":"Any"}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --surface2:#16161f;
+  --border:rgba(255,255,255,0.07);
+  --fire:#ff6b35;
+  --fire2:#ff9f1c;
+  --gold:#ffd700;
+  --green:#00ff88;
+  --text:#efefef;
+  --muted:#9b9baf;
+  --dim:#6b6b80;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;padding-bottom:60px}
+.screen.active{display:block}
+
+.wrap{max-width:480px;margin:0 auto;padding:24px 16px}
+
+/* ── LOGO BAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.logo-pill{background:rgba(255,107,53,0.12);border:1px solid rgba(255,107,53,0.3);color:var(--fire);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:20px}
+.streak-badge{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid rgba(255,159,28,0.3);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:800;color:var(--fire2)}
+.streak-badge span{font-size:16px}
+
+/* ── WELCOME SCREEN ── */
+#screen-welcome{background:radial-gradient(ellipse at top, rgba(255,107,53,0.08) 0%, transparent 60%), var(--bg)}
+.hero{text-align:center;padding:40px 0 32px}
+.hero-icon{font-size:64px;margin-bottom:16px;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero h1{font-size:clamp(24px,7vw,34px);font-weight:900;line-height:1.2;margin-bottom:12px}
+.hero h1 span{background:linear-gradient(135deg,var(--fire),var(--fire2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:14px;color:var(--muted);line-height:1.7;max-width:340px;margin:0 auto}
+
+.section-label{font-size:11px;font-weight:800;color:var(--fire);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+
+/* Category cards */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.cat-card{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.cat-card:hover{border-color:rgba(255,107,53,0.4);background:var(--surface2)}
+.cat-card.selected{border-color:var(--fire);background:rgba(255,107,53,0.08)}
+.cat-card .cat-icon{font-size:28px;margin-bottom:8px;display:block}
+.cat-card .cat-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.cat-card .cat-desc{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* Level selector */
+.level-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:24px}
+.level-row label{font-size:13px;color:var(--muted);flex:1}
+.level-row strong{font-size:13px;color:var(--text)}
+.level-slider{-webkit-appearance:none;appearance:none;width:140px;height:4px;border-radius:4px;background:var(--border);outline:none;cursor:pointer}
+.level-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--fire);cursor:pointer;box-shadow:0 0 8px rgba(255,107,53,0.5)}
+#level-display{font-size:13px;font-weight:800;color:var(--fire);min-width:24px;text-align:center}
+
+/* Stat pills */
+.stat-row{display:flex;gap:8px;margin-bottom:28px}
+.stat-pill{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat-pill .s-num{font-size:20px;font-weight:900;color:var(--text);display:block;margin-bottom:2px}
+.stat-pill .s-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+
+/* Primary button */
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--fire),var(--fire2));color:#fff;font-size:16px;font-weight:800;border:none;border-radius:14px;padding:16px;cursor:pointer;letter-spacing:.5px;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 24px rgba(255,107,53,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,107,53,0.4)}
+.btn-primary:active{transform:translateY(0)}
+
+.btn-secondary{width:100%;background:transparent;color:var(--muted);font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;transition:all .2s;margin-top:10px}
+.btn-secondary:hover{border-color:rgba(255,107,53,0.3);color:var(--fire)}
+
+/* ── CHALLENGE SCREEN ── */
+#screen-challenge{background:radial-gradient(ellipse at 50% 20%, rgba(255,107,53,0.06) 0%, transparent 60%), var(--bg)}
+
+.level-info{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.level-badge{display:flex;align-items:center;gap:8px;background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.25);border-radius:20px;padding:6px 14px}
+.level-badge .lv-num{font-size:12px;font-weight:900;color:var(--fire)}
+.level-badge .lv-name{font-size:12px;color:var(--muted)}
+.percentile{font-size:12px;color:var(--green);font-weight:700;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);border-radius:20px;padding:6px 14px}
+
+/* Challenge card */
+.challenge-card{background:var(--surface);border:1px solid rgba(255,107,53,0.2);border-radius:20px;padding:28px 24px;margin-bottom:20px;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.challenge-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fire),var(--fire2))}
+.challenge-card.flip-in{animation:cardIn .4s cubic-bezier(0.34,1.56,0.64,1) forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.card-tag{font-size:10px;font-weight:800;color:var(--fire);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-tag::after{content:'';flex:1;height:1px;background:rgba(255,107,53,0.2)}
+
+.challenge-text{font-size:20px;font-weight:800;line-height:1.4;color:var(--text);margin-bottom:20px;flex:1}
+
+.challenge-why{background:rgba(255,255,255,0.03);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.6}
+.challenge-why strong{color:var(--fire2)}
+
+/* Difficulty dots */
+.difficulty-dots{display:flex;gap:5px;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.dot.filled{background:var(--fire)}
+
+/* Progress bar */
+.progress-wrap{margin-bottom:20px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:6px}
+.progress-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--fire),var(--fire2));border-radius:3px;transition:width 1s cubic-bezier(0.34,1.56,0.64,1)}
+
+/* Action buttons */
+.action-row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.btn-skip{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:700;border-radius:12px;padding:14px;cursor:pointer;transition:all .2s}
+.btn-skip:hover{border-color:rgba(255,255,255,0.15);color:var(--text)}
+.btn-done{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#fff;font-size:15px;font-weight:800;border:none;border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(255,107,53,0.3)}
+.btn-done:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(255,107,53,0.4)}
+
+.challenge-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--dim)}
+.challenge-nav button{background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;text-decoration:underline;padding:4px}
+.challenge-nav button:hover{color:var(--muted)}
+
+/* Stats mini row */
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.mini-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center}
+.mini-stat .mn{font-size:18px;font-weight:900;color:var(--text);display:block}
+.mini-stat .ml{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
+.mini-stat.fire-stat .mn{color:var(--fire2)}
+.mini-stat.green-stat .mn{color:var(--green)}
+
+/* ── COMPLETION SCREEN ── */
+#screen-complete{background:radial-gradient(ellipse at 50% 0%, rgba(255,107,53,0.15) 0%, transparent 60%), var(--bg)}
+
+.complete-hero{text-align:center;padding:32px 0 24px}
+.complete-icon{font-size:72px;display:block;margin-bottom:16px;animation:popIn .6s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popIn{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.complete-hero h2{font-size:clamp(22px,6vw,30px);font-weight:900;margin-bottom:8px}
+.complete-hero p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* Streak display */
+.streak-display{background:linear-gradient(135deg,rgba(255,159,28,0.12),rgba(255,107,53,0.08));border:1px solid rgba(255,159,28,0.3);border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
+.streak-fire{font-size:40px;display:block;margin-bottom:6px;animation:pulse-fire 1s ease-in-out infinite alternate}
+@keyframes pulse-fire{from{transform:scale(1)}to{transform:scale(1.15)}}
+.streak-count{font-size:48px;font-weight:900;color:var(--fire2);display:block;line-height:1}
+.streak-label{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* Share card */
+.share-card{background:linear-gradient(135deg,#1a1025,#0f1520);border:1px solid rgba(255,107,53,0.3);border-radius:16px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.share-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fire),var(--fire2),var(--gold))}
+.share-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.share-card-header .sc-logo{font-size:10px;font-weight:800;color:var(--fire);letter-spacing:2px;text-transform:uppercase}
+.share-card-header .sc-streak{font-size:12px;font-weight:800;color:var(--fire2)}
+.share-card-challenge{font-size:14px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.share-card-meta{display:flex;justify-content:space-between;align-items:center}
+.share-card-meta .sc-level{font-size:11px;color:var(--muted)}
+.share-card-meta .sc-tag{font-size:11px;font-weight:700;color:var(--fire);background:rgba(255,107,53,0.1);padding:3px 10px;border-radius:6px}
+
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.btn-share{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:11px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-share-copy{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-share-copy:hover{border-color:rgba(255,255,255,0.2)}
+.btn-share-wa{background:rgba(37,211,102,0.12);color:#25d366;border:1px solid rgba(37,211,102,0.25)}
+.btn-share-wa:hover{background:rgba(37,211,102,0.18)}
+
+.upgrade-notice{background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.2);border-radius:12px;padding:14px;font-size:12px;color:var(--muted);line-height:1.6;text-align:center;margin-bottom:16px}
+.upgrade-notice strong{color:var(--gold)}
+
+/* ── LEVEL UP OVERLAY ── */
+.levelup-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column}
+.levelup-overlay.show{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.levelup-box{background:var(--surface);border:2px solid var(--fire);border-radius:24px;padding:36px 32px;text-align:center;max-width:320px;width:90%;position:relative;overflow:hidden}
+.levelup-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--fire),var(--gold),var(--fire2))}
+.levelup-emoji{font-size:64px;display:block;margin-bottom:16px;animation:levelSpin .8s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes levelSpin{from{transform:rotate(-20deg) scale(0)}to{transform:rotate(0) scale(1)}}
+.levelup-box h2{font-size:22px;font-weight:900;margin-bottom:8px}
+.levelup-box h2 span{background:linear-gradient(135deg,var(--fire),var(--fire2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.levelup-box p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.btn-levelup-continue{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#fff;border:none;border-radius:12px;padding:14px 32px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
+
+/* ── PARTICLES ── */
+.particle{position:fixed;pointer-events:none;font-size:20px;animation:particleFly 1.2s ease-out forwards;z-index:99}
+@keyframes particleFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid rgba(255,107,53,0.3);color:var(--text);font-size:13px;font-weight:700;padding:12px 24px;border-radius:50px;z-index:200;transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:360px){
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .challenge-text{font-size:17px}
+}
+
+/* Confetti particles */
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:confettiFall 1.5s ease-out forwards;z-index:99}
+@keyframes confettiFall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--cx),var(--cy)) rotate(var(--cr))}}
+
+footer{text-align:center;padding:20px;font-size:11px;color:var(--dim);opacity:.6}
+footer a{color:var(--fire);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ WELCOME SCREEN ══════════════ -->
+<div id="screen-welcome" class="screen active">
+<div class="wrap">
+  <div class="topbar">
+    <span class="logo-pill">Courage Builder</span>
+    <div class="streak-badge" id="welcome-streak"><span>🔥</span><span id="ws-count">0</span> day streak</div>
+  </div>
+
+  <div class="hero">
+    <span class="hero-icon">🐺</span>
+    <h1>Build <span>Real</span><br>Courage Daily</h1>
+    <p>Small exposures. Real growth. Every task makes the next one easier — that's the science.</p>
+  </div>
+
+  <p class="section-label">Choose your challenge</p>
+  <div class="cat-grid">
+    <div class="cat-card" data-cat="social" onclick="selectCat(this)">
+      <span class="cat-icon">👥</span>
+      <div class="cat-name">Social Confidence</div>
+      <div class="cat-desc">Eye contact, small talk, connecting</div>
+    </div>
+    <div class="cat-card" data-cat="speaking" onclick="selectCat(this)">
+      <span class="cat-icon">🎤</span>
+      <div class="cat-name">Public Speaking</div>
+      <div class="cat-desc">Voice, presence, being heard</div>
+    </div>
+    <div class="cat-card" data-cat="strangers" onclick="selectCat(this)">
+      <span class="cat-icon">🤝</span>
+      <div class="cat-name">Talking to Strangers</div>
+      <div class="cat-desc">Approach, start, connect</div>
+    </div>
+    <div class="cat-card" data-cat="general" onclick="selectCat(this)">
+      <span class="cat-icon">⚡</span>
+      <div class="cat-name">General Boldness</div>
+      <div class="cat-desc">Take space, say no, go first</div>
+    </div>
+  </div>
+
+  <p class="section-label">Your current level</p>
+  <div class="level-row">
+    <label>Where are you now?</label>
+    <input type="range" class="level-slider" id="level-slider" min="1" max="10" value="1" oninput="updateLevelDisplay(this.value)">
+    <span id="level-display">1</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-pill"><span class="s-num" id="ws-tasks">0</span><span class="s-label">Done</span></div>
+    <div class="stat-pill"><span class="s-num" id="ws-streak2">0</span><span class="s-label">Streak</span></div>
+    <div class="stat-pill"><span class="s-num" id="ws-pct">—</span><span class="s-label">Top %</span></div>
+  </div>
+
+  <button class="btn-primary" onclick="startChallenge()">🔥 Get Today's Challenge</button>
+  <button class="btn-secondary" onclick="showStats()">📊 View My Progress</button>
+</div>
+<footer>© DTB Academy · <a href="https://t.me/DTB_Academy" target="_blank">Join Telegram →</a></footer>
+</div>
+
+<!-- ══════════════ CHALLENGE SCREEN ══════════════ -->
+<div id="screen-challenge" class="screen">
+<div class="wrap">
+  <div class="topbar">
+    <button onclick="goHome()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px">← Back</button>
+    <div class="streak-badge"><span>🔥</span><span id="cs-streak">0</span> day streak</div>
+  </div>
+
+  <div class="level-info">
+    <div class="level-badge">
+      <span class="lv-num" id="cs-level-num">Level 1</span>
+      <span class="lv-name" id="cs-level-name">Starting Out</span>
+    </div>
+    <div class="percentile" id="cs-percentile">Top 50%</div>
+  </div>
+
+  <div class="mini-stats">
+    <div class="mini-stat fire-stat"><span class="mn" id="cs-streak2">0</span><span class="ml">Streak</span></div>
+    <div class="mini-stat"><span class="mn" id="cs-done">0</span><span class="ml">Done</span></div>
+    <div class="mini-stat green-stat"><span class="mn" id="cs-skipped">0</span><span class="ml">Skipped</span></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="cs-cat-label">Social Confidence</span>
+      <span id="cs-progress-text">0 / 5 to next level</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="cs-progress-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="challenge-card flip-in" id="challenge-card">
+    <div>
+      <div class="card-tag" id="cc-tag">Today's Challenge</div>
+      <div class="difficulty-dots" id="cc-dots"></div>
+      <div class="challenge-text" id="cc-text">Loading your challenge...</div>
+    </div>
+    <div class="challenge-why" id="cc-why"></div>
+  </div>
+
+  <div class="action-row">
+    <button class="btn-skip" onclick="skipChallenge()">Skip</button>
+    <button class="btn-done" onclick="completeChallenge()">✓ I Did It</button>
+  </div>
+
+  <div class="challenge-nav">
+    <button onclick="prevChallenge()">← Previous</button>
+    <span id="cc-num">1 of 3</span>
+    <button onclick="nextChallenge()">Next →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ COMPLETE SCREEN ══════════════ -->
+<div id="screen-complete" class="screen">
+<div class="wrap">
+  <div class="topbar">
+    <button onclick="goHome()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px">← Home</button>
+    <div class="streak-badge"><span>🔥</span><span id="comp-streak">0</span> day streak</div>
+  </div>
+
+  <div class="complete-hero">
+    <span class="complete-icon" id="comp-icon">🔥</span>
+    <h2 id="comp-title">Challenge Complete</h2>
+    <p id="comp-subtitle">You just did what most people won't.</p>
+  </div>
+
+  <div class="streak-display">
+    <span class="streak-fire">🔥</span>
+    <span class="streak-count" id="comp-streak-big">1</span>
+    <div class="streak-label">day streak — keep it going</div>
+  </div>
+
+  <div class="share-card" id="share-card">
+    <div class="share-card-header">
+      <span class="sc-logo">Courage Builder</span>
+      <span class="sc-streak" id="sc-streak-text">🔥 1 day streak</span>
+    </div>
+    <div class="share-card-challenge" id="sc-challenge-text"></div>
+    <div class="share-card-meta">
+      <span class="sc-level" id="sc-level-text">Level 1</span>
+      <span class="sc-tag" id="sc-cat-text">Social</span>
+    </div>
+  </div>
+
+  <div class="share-row">
+    <button class="btn-share btn-share-copy" onclick="copyShare()">📋 Copy Card</button>
+    <button class="btn-share btn-share-wa" onclick="shareWA()">💬 WhatsApp</button>
+  </div>
+
+  <div class="upgrade-notice">
+    <strong>🐺 You're braver than you think.</strong><br>
+    Most people quit at level 1. You showed up — that's the whole game.
+  </div>
+
+  <button class="btn-primary" onclick="nextDay()">Tomorrow's Challenge →</button>
+  <button class="btn-secondary" onclick="goHome()">Back to Home</button>
+</div>
+</div>
+
+<!-- ══════════════ LEVEL UP OVERLAY ══════════════ -->
+<div class="levelup-overlay" id="levelup-overlay">
+  <div class="levelup-box">
+    <span class="levelup-emoji">⚡</span>
+    <h2>Level <span id="lu-level">2</span> Unlocked</h2>
+    <p id="lu-msg">The challenges get real now. Your brain is rewiring. Stay consistent.</p>
+    <button class="btn-levelup-continue" onclick="closeLevelUp()">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ TOAST ══════════════ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  DATA — 4 categories × 10 levels × 3 tasks
+// ══════════════════════════════════════════
+const CATS = {
+  social: {
+    name: "Social Confidence",
+    short: "Social",
+    icon: "👥",
+    levels: [
+      { name:"Starting Out",     tasks:[
+        {text:"Make eye contact and smile at 3 people today.",why:"Eye contact signals confidence. Most people avoid it. You won't."},
+        {text:"Say 'good morning' out loud to someone near you.",why:"A simple greeting breaks social freezing. It takes 2 seconds and rewires your default."},
+        {text:"Hold a door open and say 'you're welcome' when thanked.",why:"Initiating a micro-interaction trains your brain: social contact = safe."},
+      ]},
+      { name:"Warming Up",       tasks:[
+        {text:"Compliment a cashier or service worker genuinely.",why:"You're training yourself to speak positively to strangers. The first 3 seconds get easier every time."},
+        {text:"Ask someone nearby if they know the time — even if you do.",why:"Manufactured exposure. The excuse doesn't matter. The action rewires you."},
+        {text:"Say thank you loudly and clearly in a public situation.",why:"Volume = presence. Most anxious people mumble. This is your antidote."},
+      ]},
+      { name:"Getting Bolder",   tasks:[
+        {text:"Start small talk with someone in a queue or waiting area.",why:"The queue is the world's easiest social lab. Everyone's bored. Most will respond."},
+        {text:"Introduce yourself by name to someone you see regularly but never spoke to.",why:"First names make relationships real. This closes the fake-stranger loop forever."},
+        {text:"Ask a stranger for a recommendation (restaurant, song, book).",why:"Questions shift pressure from you to them. It's the gentlest conversation starter that exists."},
+      ]},
+      { name:"Taking Space",     tasks:[
+        {text:"Give a genuine compliment to someone you don't know.",why:"Most people crave real recognition. You giving it builds their day — and your confidence simultaneously."},
+        {text:"Disagree politely with someone in a conversation.",why:"Agreeing with everything is a fear response. Your opinion matters. Express it."},
+        {text:"Stay in an awkward silence without filling it with apologies.",why:"Silence isn't failure. Holding it means you're comfortable being present."},
+      ]},
+      { name:"Real Connections",  tasks:[
+        {text:"Have a 2-minute real conversation with a stranger.",why:"Not just a line — an actual exchange. Ask one follow-up question. This is where confidence compounds."},
+        {text:"Introduce yourself first in a group situation.",why:"Going first is a leadership signal. Your brain records it as a win every single time."},
+        {text:"Make a phone call you've been putting off.",why:"Phone avoidance is anxiety in disguise. One call today ends the habit."},
+      ]},
+      { name:"Owning the Room",   tasks:[
+        {text:"Tell a short personal story in a group conversation.",why:"Stories are how humans bond. Sharing one makes you memorable and real."},
+        {text:"Ask someone out for coffee — friend, mentor, anyone.",why:"Initiating connection is a power move. The worst outcome is a 'no' — which is fine."},
+        {text:"Share a strong opinion you'd normally soften.",why:"Hedging everything signals low self-worth. State it clean. Others respect it."},
+      ]},
+      { name:"Commanding Energy", tasks:[
+        {text:"Speak up in a meeting or group class without being called on.",why:"Voluntary contribution signals you belong there. Because you do."},
+        {text:"Give someone real critical feedback when asked.",why:"Honest feedback is respect. Fake positivity is fear. You're done with fear."},
+        {text:"Set a social boundary out loud and don't apologize for it.",why:"'I can't make it' needs no excuse. This is your first clean boundary."},
+      ]},
+      { name:"Leading Energy",    tasks:[
+        {text:"Lead a conversation in a group — choose the topic, keep the energy.",why:"Leadership isn't about title. It's about stepping in. Today you step in."},
+        {text:"Ask for what you want directly without hinting.",why:"Indirectness breeds resentment and disappointment. Direct = self-respecting."},
+        {text:"Approach someone you'd normally avoid talking to.",why:"Avoidance shrinks your world. Approach expands it. Make it slightly bigger today."},
+      ]},
+      { name:"Fearless Mode",     tasks:[
+        {text:"Strike up a conversation with a complete stranger in an unexpected place.",why:"Unexpected = harder = more rewiring. You've built the muscle. Use it here."},
+        {text:"Defend a position under pressure without backing down.",why:"Conviction is magnetic. Stand in it even when pushed."},
+        {text:"Introduce two strangers to each other and facilitate their connection.",why:"This is social mastery — creating value for others with your confidence."},
+      ]},
+      { name:"The 1%",            tasks:[
+        {text:"Initiate a social event and invite 3+ people.",why:"Organizers are rare because initiative is rare. You're not rare — you're trained."},
+        {text:"Give a toast or short speech in a real social setting.",why:"You've done the work. Now you own the room. Let everyone see that."},
+        {text:"Live today without filtering what you say once.",why:"Total authenticity for one day. Say what you think. Be who you are. That's level 10."},
+      ]},
+    ]
+  },
+  speaking: {
+    name: "Public Speaking",
+    short: "Speaking",
+    icon: "🎤",
+    levels: [
+      { name:"First Voice",      tasks:[
+        {text:"Read a paragraph aloud in front of a mirror for 3 minutes.",why:"Hearing your own voice clearly is step one. Most people hate it. Do it until you don't."},
+        {text:"Record yourself saying your name, job, and one interesting fact.",why:"Watching yourself back is uncomfortable. That discomfort is exactly the exposure you need."},
+        {text:"Read a news headline out loud with full confidence — repeat 3 times.",why:"Projection and clarity are trained skills. Start with one sentence. Repeat it better each time."},
+      ]},
+      { name:"Warming Up",       tasks:[
+        {text:"Explain how to make a meal to yourself out loud for 2 minutes.",why:"Explanatory speech is the foundation of all presenting. No audience required yet."},
+        {text:"Leave a voice message instead of texting someone today.",why:"Async speaking. Recorded, no pressure. But real. Your voice, committed."},
+        {text:"Say a tongue twister 5 times fast — record it.",why:"Articulation training. Fast speech reveals mumbling habits. Fix them here."},
+      ]},
+      { name:"One Listener",     tasks:[
+        {text:"Explain something you know well to one other person for 3 minutes.",why:"One audience member is the critical jump. Everything changes with a real listener."},
+        {text:"Tell a short story about your week to one person — no notes.",why:"Unscripted personal narrative. This is most speaking in real life."},
+        {text:"Teach someone something new, start to finish.",why:"If you can teach it, you own it. Teaching = the deepest form of speaking confidence."},
+      ]},
+      { name:"Voluntary Voice",   tasks:[
+        {text:"Volunteer to answer a question in class, a meeting, or any group.",why:"Voluntary = proactive confidence. You chose to be heard. That's the shift."},
+        {text:"Speak for 60 seconds on any topic without filler words (um, uh, like).",why:"Filler words signal unease. Clean pauses are powerful. Practice one minute clean."},
+        {text:"Give your honest opinion out loud when a group asks 'what does everyone think?'",why:"Groups signal safety in consensus. Breaking that takes nerve. Do it."},
+      ]},
+      { name:"2-Minute Talks",    tasks:[
+        {text:"Give a 2-minute speech on any topic you care about — record it.",why:"Structure + passion + time limit. This is the core formula for every great talk."},
+        {text:"Read something aloud to a real person as if performing — with energy.",why:"Vocal range, pace, emphasis. Reading aloud to someone trains all three."},
+        {text:"Summarize a movie or book to someone in exactly 2 minutes.",why:"Compression trains clarity. Clarity is the #1 public speaking skill."},
+      ]},
+      { name:"The Toast",         tasks:[
+        {text:"Give a real toast at dinner — 60 seconds, heartfelt.",why:"Low stakes. Real audience. Emotional content. Perfect exposure combo."},
+        {text:"Present 5 slides on anything to one person without reading from them.",why:"Presenter notes are a crutch. Speak from understanding, not memory."},
+        {text:"Record a 90-second video of yourself explaining your opinion on something.",why:"Camera confidence is its own skill. You need it. Start building it now."},
+      ]},
+      { name:"Small Stage",       tasks:[
+        {text:"Speak in front of 3–5 people on something you've prepared for 5 minutes.",why:"5 people is the real threshold. Nervousness peaks here. Walk through it."},
+        {text:"Lead a short discussion and keep it on track for 10 minutes.",why:"Facilitation = managing energy + direction. It's a superpower. Practice it small."},
+        {text:"Ask a question at a public event — conference, class, panel.",why:"A question marks you as present and engaged. The room notices."},
+      ]},
+      { name:"The Presenter",     tasks:[
+        {text:"Give a 5-minute presentation to a real audience — prepared.",why:"Five minutes is the conference standard. You're conference-ready now."},
+        {text:"Host a short meeting and set the agenda.",why:"Hosts control energy and outcomes. Step into that role once."},
+        {text:"Speak off-the-cuff for 3 minutes on a topic someone gives you right now.",why:"Improvised speaking is elite. You've built enough base to start here."},
+      ]},
+      { name:"Audience Energy",   tasks:[
+        {text:"Present to 10+ people on something you know well.",why:"Double digits changes something neurologically. Walk through that change."},
+        {text:"Handle a tough question in a presentation with confidence.",why:"'Good question — here's what I think' is the only answer you need. Practice the frame."},
+        {text:"Tell a joke or story to a group and hold the energy through silence.",why:"Silence during a story means ownership. Hold it instead of filling it."},
+      ]},
+      { name:"Platform Speaker",  tasks:[
+        {text:"Give a talk to a real audience about something you genuinely care about.",why:"Passion covers technical gaps. This is where all the training lands."},
+        {text:"Record a 3-minute video and post it publicly — anywhere.",why:"Public posting is the final boss. Every speaker needs to do it once."},
+        {text:"Teach a skill workshop or short class — lead it start to finish.",why:"Workshop leader = the top of the speaking ladder. You've earned it."},
+      ]},
+    ]
+  },
+  strangers: {
+    name: "Talking to Strangers",
+    short: "Strangers",
+    icon: "🤝",
+    levels: [
+      { name:"Micro Signals",     tasks:[
+        {text:"Make eye contact and smile at 5 people today — hold it for 2 seconds.",why:"Extended eye contact is the foundation of every stranger interaction. Two seconds feels like forever. Do it 5 times."},
+        {text:"Hold a door open for a stranger and make full eye contact when they thank you.",why:"Small acts with eye contact = a complete micro-interaction. Your brain logs it as a social win."},
+        {text:"Nod at 3 strangers who look at you.",why:"A nod is an acknowledgement. It says 'I see you.' Most people look away. You won't."},
+      ]},
+      { name:"One Line",          tasks:[
+        {text:"Compliment a stranger's item — bag, shoes, jacket, anything real.",why:"Item compliments are safe and specific. 'Nice jacket' opens thousands of conversations daily worldwide."},
+        {text:"Comment on something happening around you to someone nearby.",why:"Shared observation = instant connection. 'Is this queue always this long?' is all it takes."},
+        {text:"Ask a stranger for a recommendation — food, music, anything.",why:"Questions shift the dynamic to them. No pressure on you. Just listen and respond."},
+      ]},
+      { name:"Real Exchange",     tasks:[
+        {text:"Ask a stranger for directions — even if you know the way.",why:"This gets you through the initiation freeze. The excuse is just the launch pad."},
+        {text:"Start a conversation in an elevator — one line is enough.",why:"Elevators are a universal social lab. 20 seconds. No escape. No excuse."},
+        {text:"Ask someone what they're reading, watching, or listening to.",why:"Interest-based questions signal genuine curiosity. People love talking about their interests."},
+      ]},
+      { name:"1-Minute Rule",     tasks:[
+        {text:"Have a 1-minute real conversation with someone you've never met.",why:"60 seconds of real exchange. Not a transaction. An actual conversation. Once."},
+        {text:"Ask a stranger for advice on something real.",why:"Asking for advice flatters people and extends conversation naturally. Use it intentionally."},
+        {text:"Tell a stranger something interesting you noticed about your day.",why:"Sharing = vulnerability = trust. Even with a stranger. Especially with a stranger."},
+      ]},
+      { name:"Genuine Interest",  tasks:[
+        {text:"Ask a stranger a follow-up question after they answer you.",why:"The follow-up is what separates small talk from real connection. Ask one more."},
+        {text:"Find out one real fact about a stranger's life.",why:"Name, job, hometown — anything real. Strangers become people the moment you know one thing about them."},
+        {text:"Have a 3-minute conversation with someone waiting near you.",why:"Three minutes feels long. It isn't. You have everything you need to fill it."},
+      ]},
+      { name:"Approach Energy",   tasks:[
+        {text:"Approach someone interesting-looking and introduce yourself first.",why:"Self-initiation is the hardest social skill. It's also the most powerful. Do it once."},
+        {text:"Have a 5-minute conversation with someone you just met.",why:"Five minutes requires real curiosity. Ask about their world. They'll give it to you."},
+        {text:"Ask a stranger what the best thing that happened to them this week was.",why:"Unexpected deep question from a stranger is memorable. You'll both walk away changed."},
+      ]},
+      { name:"Real Connection",   tasks:[
+        {text:"Exchange contact details with a stranger you connected with today.",why:"This closes the loop. A real exchange, not just a pleasant interaction. It counts."},
+        {text:"Have a conversation in a completely random setting — not a social venue.",why:"Gym, grocery store, bus stop. Non-obvious settings mean real social range."},
+        {text:"Keep a conversation going past the natural ending point — once.",why:"Most conversations end too soon out of awkwardness. Extend one by 60 seconds. See what happens."},
+      ]},
+      { name:"Group Entry",       tasks:[
+        {text:"Join a conversation two strangers are having — politely, genuinely.",why:"Group entry is an advanced skill. 'Sorry to interrupt — I just had to say...' is your door."},
+        {text:"Introduce two people you just met to each other.",why:"Connector = highest social status. You're creating value. People remember connectors."},
+        {text:"Ask a group of people a question and manage their answers.",why:"Directing a group you don't know is real social leadership. Try it once."},
+      ]},
+      { name:"Deep Contact",      tasks:[
+        {text:"Have a genuinely deep conversation with someone you just met.",why:"Depth isn't about time — it's about honesty. Ask something real. Answer something real."},
+        {text:"Go somewhere alone and make a new acquaintance before you leave.",why:"Solo entry + stranger contact = maximum exposure. No safety net. Just you."},
+        {text:"Tell a stranger something you've never told most people.",why:"Selective vulnerability with strangers creates instant bonds. Try it once."},
+      ]},
+      { name:"Master Connector",  tasks:[
+        {text:"Make 3 genuine new connections in one day.",why:"Three in one day means you're operating at a different level. You've arrived."},
+        {text:"Cold-approach someone you genuinely admire and tell them why.",why:"The ultimate stranger interaction: real, vulnerable, bold. Most people never do this. You will."},
+        {text:"Create a memorable interaction with a complete stranger — one they'll tell someone about.",why:"Memorable means you brought full energy, humor, or depth. You have all three now."},
+      ]},
+    ]
+  },
+  general: {
+    name: "General Boldness",
+    short: "Boldness",
+    icon: "⚡",
+    levels: [
+      { name:"First Moves",       tasks:[
+        {text:"Write 3 things you genuinely like about yourself — out loud.",why:"Self-recognition is the root of all confidence. If you can't say it to yourself, you can't project it."},
+        {text:"Say 'no' to one small request without apologizing.",why:"'No' is a complete sentence. Practice it on something small. Your body needs to feel it's safe."},
+        {text:"Sit at the front — of the bus, class, restaurant, anywhere.",why:"Where you position yourself signals how much space you think you deserve. Take the front."},
+      ]},
+      { name:"Visible Choices",   tasks:[
+        {text:"Wear something bold or different that you normally wouldn't.",why:"How you dress is a message. Sending a bolder message once resets your self-image slightly. That compounds."},
+        {text:"Do one thing outside your daily routine — something you choose.",why:"Routine is comfort. Comfort is shrinkage. One deviation a day keeps complacency away."},
+        {text:"Order something different — take the option you always dismiss.",why:"Small choices build the 'I decide' muscle. Every choice is a rep."},
+      ]},
+      { name:"Honest Voice",      tasks:[
+        {text:"Share an unpopular opinion with someone who might disagree.",why:"If you only say safe things, you're invisible. Your real opinions are what make you magnetic."},
+        {text:"Try something in front of others that you're not good at — without apology.",why:"Competence is temporary. Courage is permanent. Doing badly in public is braver than doing nothing."},
+        {text:"Tell someone exactly how you feel about something — no softening.",why:"Direct emotion is terrifying for most people. It's also the foundation of every real relationship."},
+      ]},
+      { name:"Ask More",          tasks:[
+        {text:"Ask for a discount, upgrade, or better deal — somewhere, today.",why:"The answer is always no if you don't ask. Asking is a skill. Practice it in a low-stakes setting."},
+        {text:"Send a message you've been overthinking for more than 24 hours.",why:"The fact that you've been drafting it means it matters. Send it. The overthinking is the real problem."},
+        {text:"Ask for help with something you'd normally struggle through alone.",why:"Asking for help is not weakness. It's efficiency. It's also a trust signal that strengthens relationships."},
+      ]},
+      { name:"Real Bets",         tasks:[
+        {text:"Apply for something you think you might not get.",why:"Self-filtering is the #1 opportunity killer. Apply. Let them decide. You decide to try."},
+        {text:"Tell someone how you really feel — about them, about something, about anything real.",why:"Suppressed truth costs enormous energy. Saying it once frees you from the weight of it."},
+        {text:"Do the thing on your list you've been 'going to do' for over a month.",why:"Your avoidance list is your growth list. Pick one item. Do it today. Just one."},
+      ]},
+      { name:"Intentional Risk",  tasks:[
+        {text:"Do something intentionally embarrassing — dance somewhere public, sing out loud.",why:"Voluntary embarrassment is exposure therapy's core tool. Do it on purpose and it loses all power."},
+        {text:"Set a real boundary with someone who regularly crosses yours.",why:"Boundary setting is a courage act. It feels like conflict. It's actually self-respect. Do it once."},
+        {text:"Say what you want directly — not hinting, not hoping. Say it.",why:"Indirect communication is learned helplessness. Direct communication is learned confidence. Switch modes."},
+      ]},
+      { name:"Take the Space",    tasks:[
+        {text:"Sit at the head of the table. Speak at full volume. Take up the space you deserve.",why:"Physical confidence precedes psychological confidence. Expand your physical presence first."},
+        {text:"Ask for a raise, better rate, or improved deal in a real negotiation.",why:"You get what you negotiate. Silence costs you real money. Ask once this week."},
+        {text:"Make a decision in a group without asking for consensus first.",why:"Decisive action is leadership. Not aggression — direction. Offer it once today."},
+      ]},
+      { name:"Solo Energy",       tasks:[
+        {text:"Do something alone you'd normally only do with other people.",why:"Restaurants, movies, concerts alone. Not lonely — sovereign. Do it once."},
+        {text:"Start a project you've been afraid to start because it might fail.",why:"Failed projects make you smarter. Unstarted projects make you smaller. Start something."},
+        {text:"Disagree with someone more experienced or senior than you — respectfully, clearly.",why:"Hierarchy doesn't mean correctness. Your perspective has value. Use it."},
+      ]},
+      { name:"Go Public",         tasks:[
+        {text:"Share your work, opinion, or creation publicly — once.",why:"Judgment from strangers is survivable. The regret of silence is not. Post it."},
+        {text:"Pitch your idea, project, or goal to someone who can actually help.",why:"Ideas need advocates. You need to be your own first advocate. Say it out loud to someone who matters."},
+        {text:"Stand your ground in a difficult conversation without escalating or retreating.",why:"Holding position under pressure is elite emotional management. You're ready to practice it."},
+      ]},
+      { name:"Total Freedom",     tasks:[
+        {text:"Live today doing what you want — not what's expected of you.",why:"One day of authentic selfhood is worth more than a year of performance. That's the whole point of this journey."},
+        {text:"Start the thing you've been afraid to start for months. Today. First step only.",why:"You don't need the full plan. You need the first action. Everything else follows from that."},
+        {text:"Say yes to one thing you'd have said no to 10 levels ago.",why:"You're not the same person who started this. Level 10 means acting like it."},
+      ]},
+    ]
+  }
+};
+
+const LEVEL_NAMES = [
+  "", "Starting Out","Warming Up","Getting Bolder","Taking Space",
+  "Real Connections","Owning the Room","Commanding Energy","Leading Energy",
+  "Fearless Mode","The 1%"
+];
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let state = {
+  cat: null,
+  level: 1,
+  streak: 0,
+  lastDate: null,
+  totalDone: 0,
+  totalSkipped: 0,
+  levelProgress: 0, // completions toward next level
+  challengeIdx: 0,
+  history: [],
+};
+
+function loadState() {
+  const saved = localStorage.getItem('courage_state');
+  if (saved) state = Object.assign(state, JSON.parse(saved));
+  // Check streak continuity
+  const today = todayStr();
+  if (state.lastDate && state.lastDate !== today) {
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    const yStr = yesterday.toISOString().slice(0,10);
+    if (state.lastDate !== yStr) {
+      state.streak = 0; // streak broken
+    }
+  }
+  saveState();
+}
+
+function saveState() {
+  localStorage.setItem('courage_state', JSON.stringify(state));
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0,10);
+}
+
+// ══════════════════════════════════════════
+//  PERCENTILE CALCULATION
+// ══════════════════════════════════════════
+function getPercentile() {
+  const score = (state.level * 10) + (state.streak * 2) + state.totalDone;
+  // Map 0–200 to "top X%" — higher score = lower % (better)
+  const pct = Math.max(1, Math.round(98 - (score * 0.4)));
+  return Math.min(pct, 98);
+}
+
+// ══════════════════════════════════════════
+//  UI HELPERS
+// ══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toast(msg, duration=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function updateLevelDisplay(val) {
+  document.getElementById('level-display').textContent = val;
+  state.level = parseInt(val);
+}
+
+function selectCat(el) {
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.cat = el.dataset.cat;
+}
+
+function renderDots(level) {
+  const container = document.getElementById('cc-dots');
+  container.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i <= level ? ' filled' : '');
+    container.appendChild(d);
+  }
+}
+
+function getCurrentChallenges() {
+  if (!state.cat) return [];
+  const cat = CATS[state.cat];
+  const lvl = Math.min(state.level, 10) - 1;
+  return cat.levels[lvl].tasks;
+}
+
+function renderChallenge() {
+  if (!state.cat) return;
+  const cat = CATS[state.cat];
+  const lvlData = cat.levels[Math.min(state.level, 10) - 1];
+  const tasks = lvlData.tasks;
+  const idx = state.challengeIdx % tasks.length;
+  const task = tasks[idx];
+
+  document.getElementById('cc-tag').textContent = `${cat.icon} Today's Challenge`;
+  document.getElementById('cc-text').textContent = task.text;
+  document.getElementById('cc-why').innerHTML = `<strong>Why this works:</strong> ${task.why}`;
+  document.getElementById('cc-num').textContent = `${idx+1} of ${tasks.length}`;
+  document.getElementById('cs-level-num').textContent = `Level ${state.level}`;
+  document.getElementById('cs-level-name').textContent = lvlData.name;
+  document.getElementById('cs-cat-label').textContent = cat.name;
+
+  renderDots(state.level);
+
+  // Progress bar (completions toward next level — need 5)
+  const needed = 5;
+  const pct = Math.min((state.levelProgress / needed) * 100, 100);
+  document.getElementById('cs-progress-bar').style.width = pct + '%';
+  document.getElementById('cs-progress-text').textContent =
+    state.level < 10
+      ? `${state.levelProgress} / ${needed} to Level ${state.level+1}`
+      : '🏆 Max Level Reached';
+
+  // Percentile
+  const p = getPercentile();
+  document.getElementById('cs-percentile').textContent = `Top ${p}%`;
+
+  // Stats
+  document.getElementById('cs-streak').textContent = state.streak;
+  document.getElementById('cs-streak2').textContent = state.streak;
+  document.getElementById('cs-done').textContent = state.totalDone;
+  document.getElementById('cs-skipped').textContent = state.totalSkipped;
+
+  // Animate card
+  const card = document.getElementById('challenge-card');
+  card.classList.remove('flip-in');
+  void card.offsetWidth;
+  card.classList.add('flip-in');
+}
+
+function updateWelcomeStats() {
+  document.getElementById('ws-count').textContent = state.streak;
+  document.getElementById('ws-streak2').textContent = state.streak;
+  document.getElementById('ws-tasks').textContent = state.totalDone;
+  const p = getPercentile();
+  document.getElementById('ws-pct').textContent = state.totalDone > 0 ? p + '%' : '—';
+  if (state.level) {
+    document.getElementById('level-slider').value = state.level;
+    document.getElementById('level-display').textContent = state.level;
+  }
+  if (state.cat) {
+    const existing = document.querySelector(`.cat-card[data-cat="${state.cat}"]`);
+    if (existing) existing.classList.add('selected');
+  }
+}
+
+// ══════════════════════════════════════════
+//  ACTIONS
+// ══════════════════════════════════════════
+function startChallenge() {
+  if (!state.cat) {
+    toast('Choose a challenge category first');
+    return;
+  }
+  state.level = parseInt(document.getElementById('level-slider').value);
+  saveState();
+  renderChallenge();
+  showScreen('screen-challenge');
+}
+
+function prevChallenge() {
+  const len = getCurrentChallenges().length;
+  state.challengeIdx = (state.challengeIdx - 1 + len) % len;
+  renderChallenge();
+}
+
+function nextChallenge() {
+  const len = getCurrentChallenges().length;
+  state.challengeIdx = (state.challengeIdx + 1) % len;
+  renderChallenge();
+}
+
+function skipChallenge() {
+  state.totalSkipped++;
+  const len = getCurrentChallenges().length;
+  state.challengeIdx = (state.challengeIdx + 1) % len;
+  saveState();
+  renderChallenge();
+  toast('Skipped — come back when you\'re ready 💪');
+}
+
+function completeChallenge() {
+  // Update streak
+  const today = todayStr();
+  if (state.lastDate !== today) {
+    state.streak++;
+    state.lastDate = today;
+  }
+  state.totalDone++;
+  state.levelProgress++;
+
+  // Check level up
+  const shouldLevelUp = state.levelProgress >= 5 && state.level < 10;
+  if (shouldLevelUp) {
+    state.level++;
+    state.levelProgress = 0;
+  }
+
+  saveState();
+  fireConfetti();
+
+  if (shouldLevelUp) {
+    setTimeout(() => showLevelUp(state.level), 600);
+  } else {
+    showComplete();
+  }
+}
+
+function showComplete() {
+  const cat = CATS[state.cat];
+  const tasks = getCurrentChallenges();
+  const task = tasks[state.challengeIdx % tasks.length];
+
+  // Pick celebration message
+  const msgs = [
+    ["🔥","You showed up.","That's the whole game. Most people talk. You acted."],
+    ["⚡","Challenge crushed.","Your nervous system just got a little braver. For real."],
+    ["🐺","Bold move.","You did what average people won't. That gap is your edge."],
+    ["💪","Streak alive.","Every day you show up, the fear gets smaller. Keep going."],
+    ["🎯","Target hit.","Consistency is the superpower. You have it."],
+  ];
+  const m = msgs[state.streak % msgs.length];
+
+  document.getElementById('comp-icon').textContent = m[0];
+  document.getElementById('comp-title').textContent = m[1];
+  document.getElementById('comp-subtitle').textContent = m[2];
+  document.getElementById('comp-streak').textContent = state.streak;
+  document.getElementById('comp-streak-big').textContent = state.streak;
+
+  // Share card
+  document.getElementById('sc-challenge-text').textContent = task.text;
+  document.getElementById('sc-streak-text').textContent = `🔥 ${state.streak} day streak`;
+  document.getElementById('sc-level-text').textContent = `Level ${state.level} · ${LEVEL_NAMES[state.level]}`;
+  document.getElementById('sc-cat-text').textContent = cat.short;
+
+  showScreen('screen-complete');
+}
+
+function nextDay() {
+  const len = getCurrentChallenges().length;
+  state.challengeIdx = (state.challengeIdx + 1) % len;
+  saveState();
+  renderChallenge();
+  showScreen('screen-challenge');
+}
+
+function showLevelUp(newLevel) {
+  const cat = CATS[state.cat];
+  const lvlName = cat.levels[newLevel-1].name;
+  const msgs = [
+    "The challenges get real now. Your brain is rewiring.",
+    "You've proven consistency. That's rarer than talent.",
+    "New territory. Most people never reach this level.",
+    "You're in the top tier now. Stay. The reps compound.",
+    "This is where ordinary people quit. You just began.",
+    "Level 10 is in sight. You're not the same person who started.",
+    "Elite territory. Very few people ever train this deliberately.",
+    "You've outgrown your old self completely.",
+    "Almost at the top. You already know what you're capable of.",
+    "Maximum level. You built something real.",
+  ];
+  document.getElementById('lu-level').textContent = newLevel;
+  document.getElementById('lu-msg').textContent = msgs[newLevel-2] || msgs[0];
+  document.getElementById('levelup-overlay').classList.add('show');
+}
+
+function closeLevelUp() {
+  document.getElementById('levelup-overlay').classList.remove('show');
+  showComplete();
+}
+
+function goHome() {
+  updateWelcomeStats();
+  showScreen('screen-welcome');
+}
+
+function showStats() {
+  toast(`Level ${state.level} · ${state.totalDone} challenges done · ${state.streak} day streak`);
+}
+
+// ══════════════════════════════════════════
+//  SHARE
+// ══════════════════════════════════════════
+function copyShare() {
+  const task = getCurrentChallenges()[state.challengeIdx % getCurrentChallenges().length];
+  const text = `🔥 Day ${state.streak} Courage Builder\n\n"${task.text}"\n\nLevel ${state.level} · ${CATS[state.cat].name}\n\nBuilding real courage daily → varsansri.github.io/courage-builder/`;
+  navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard ✓'));
+}
+
+function shareWA() {
+  const task = getCurrentChallenges()[state.challengeIdx % getCurrentChallenges().length];
+  const text = encodeURIComponent(`🔥 Day ${state.streak} on Courage Builder\n\n"${task.text}"\n\nLevel ${state.level} · ${CATS[state.cat].name}\n\nvarsansri.github.io/courage-builder/`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+}
+
+// ══════════════════════════════════════════
+//  PARTICLES
+// ══════════════════════════════════════════
+function fireConfetti() {
+  const emojis = ['🔥','⚡','💪','🎯','✨','🐺','🏆','💥'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const x = (Math.random() - 0.5) * window.innerWidth * 1.2;
+    const y = -(Math.random() * window.innerHeight * 1.2);
+    const r = (Math.random() * 720 - 360) + 'deg';
+    const startX = Math.random() * window.innerWidth;
+    const startY = window.innerHeight * 0.4;
+    p.style.cssText = `
+      left:${startX}px;top:${startY}px;
+      --cx:${x}px;--cy:${y}px;--cr:${r};
+      background:${['#ff6b35','#ff9f1c','#ffd700','#ff4444','#fff'][Math.floor(Math.random()*5)]};
+      animation-delay:${Math.random()*0.3}s;
+      animation-duration:${1.2 + Math.random()*0.6}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+loadState();
+updateWelcomeStats();
+</script>
+</body>
+</html>
